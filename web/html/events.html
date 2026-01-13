@@ -1,0 +1,125 @@
+<!doctype html> <!-- html5-->
+<html lang="ru">
+
+<head> <!-- данные + подклчение -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" /> <!--для нормальной адаптации на телефоне -->
+    <title>SIEM — Events</title>
+
+    <link rel="stylesheet" href="/web/css/events.css">
+    <script defer src="/web/js/events.js"></script>
+</head>
+
+<body>
+    <header id="hdr"> <!-- верхняя панель-->
+        <h1>SIEM — Events</h1>
+        <span class="muted" id="meta">—</span> <!--ok loading -->
+        <div class="right">
+            <button id="btnToDash">Dashboard</button>
+            <button id="btnLogout" class="danger">Logout</button>
+            <button id="btnExportJSON">Export JSON</button>
+            <button id="btnExportCSV">Export CSV</button>
+        </div>
+    </header>
+
+    <div class="wrap"> <!-- отступы от краёв-->
+        <div class="card"> <!-- блок как панель -->
+            <div class="row">
+                <div>
+                    <label>Search (по всем полям)</label>
+                    <input id="q" placeholder="sudo / Kurbanov / USER_AUTH / auth.log"> <!-- поиск -->
+                </div>
+
+                <div>
+                    <label>Severity</label>
+                    <select id="severity">
+                        <option value="">(any)</option>
+                        <option value="low">low</option>
+                        <option value="medium">medium</option>
+                        <option value="high">high</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Source</label>
+                    <select id="source">
+                        <option value="">(any)</option>
+                        <option value="auditd">auditd</option>
+                        <option value="syslog">syslog</option>
+                        <option value="auth.log">auth.log</option>
+                        <option value="bash_history">bash_history</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Window hours</label>
+                    <select id="window_hours">
+                        <option value="1">1</option>
+                        <option value="6">6</option>
+                        <option value="24" selected>24</option>
+                        <option value="72">72</option>
+                        <option value="168">168</option>
+                        <option value="all">ALL</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Page size</label>
+                    <select id="page_size">
+                        <option>10</option>
+                        <option>25</option>
+                        <option selected>50</option>
+                        <option>100</option>
+                        <option>200</option>
+                    </select>
+                </div>
+
+                <div class="row" style="align-items:center; gap:8px;">
+                    <button id="btnApply">Apply</button>
+                    <button id="btnReset">Reset</button>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="row" style="align-items:center;">
+                <button id="btnPrev">Prev</button>
+                <span class="pill">Page: <b id="page">1</b></span>
+                <button id="btnNext">Next</button>
+                <span class="pill">Total: <b id="total">0</b></span>
+                <span class="pill">Showing: <b id="showing">0</b></span>
+            </div>
+
+            <div class="spacer"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>time</th>
+                        <th>sev</th>
+                        <th>source</th>
+                        <th>type</th>
+                        <th>user</th>
+                        <th>host</th>
+                        <th>process</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody> <!--таблица событий-->
+            </table>
+        </div>
+    </div>
+
+    <!-- Drawer -->
+    <div class="drawerBack" id="drawerBack"></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true">
+        <div class="row" style="align-items:center;">
+            <h2 style="margin-right:auto;">Event details</h2>
+            <button id="btnClose">Close</button>
+        </div>
+        <div class="kv" id="kv"></div>
+        <h3 class="rawTitle">raw_log</h3>
+        <pre id="raw"></pre>
+    </div>
+</body>
+
+</html>

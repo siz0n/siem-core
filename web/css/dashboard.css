@@ -1,0 +1,245 @@
+:root {
+    --bg: #0b1220;
+    --card: #0f1a33;
+    --line: #1e2a4a;
+    --text: #e6e9ef;
+    --muted: #9aa7c7;
+
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    background: rgba(15, 26, 51, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.right {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #2c3f66;
+    background: #16264a;
+    color: var(--text);
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b2f5f;
+}
+
+button.danger {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.12);
+}
+
+button.danger:hover {
+    background: rgba(239, 68, 68, 0.18);
+}
+
+input,
+select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #263556;
+    background: #0b1327;
+    color: var(--text);
+    min-width: 140px;
+}
+
+.wrap {
+    padding: 14px 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.cardTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.cardTitle h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    color: #d7def0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pill {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: #cbd5e1;
+    background: #0b1327;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 6px;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #b8c0d6;
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: rgba(148, 163, 184, 0.06);
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #2c3f66;
+    font-size: 11px;
+}
+
+.badge.ok {
+    border-color: rgba(34, 197, 94, 0.55);
+    color: var(--ok);
+}
+
+.badge.warn {
+    border-color: rgba(245, 158, 11, 0.55);
+    color: var(--warn);
+}
+
+.badge.bad {
+    border-color: rgba(239, 68, 68, 0.65);
+    color: var(--bad);
+}
+
+.badge.neutral {
+    border-color: rgba(148, 163, 184, 0.45);
+    color: #cbd5e1;
+}
+
+/* charts: fix canvas "middle of card" problem */
+.chartBox {
+    height: 260px;
+    position: relative;
+}
+
+.chartBox.big {
+    height: 320px;
+}
+
+.chartBox canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.kpiRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .kpiRow {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kpi {
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #0b1327;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kpi .num {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.kpi .lbl {
+    font-size: 12px;
+    color: #b8c0d6;
+}

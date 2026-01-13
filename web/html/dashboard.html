@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SIEM — Dashboard</title>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!--  CSS -->
+    <link rel="stylesheet" href="/web/css/dashboard.css">
+
+    <!-- JS -->
+    <script defer src="/web/js/dashboard.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>SIEM — Dashboard</h1>
+        <span class="muted" id="meta">—</span>
+
+        <div class="right">
+            <div class="pill">
+                <span class="muted">Window</span>
+                <select id="window">
+                    <option value="1">1h</option>
+                    <option value="6">6h</option>
+                    <option value="24" selected>24h</option>
+                    <option value="72">72h</option>
+                    <option value="168">168h</option>
+                    <option value="all">ALL</option>
+                </select>
+            </div>
+
+            <button id="btnEvents">Open Events</button>
+            <button id="btnInvestigateHigh" class="danger">Investigate High</button>
+            <button id="btnReload">Reload</button>
+            <button id="btnLogout">Logout</button>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="kpiRow">
+            <div class="kpi">
+                <div>
+                    <div class="lbl">Total events (window)</div>
+                    <div class="num" id="kpiTotal">0</div>
+                </div>
+                <span class="badge neutral" id="kpiTotalBadge">events</span>
+            </div>
+
+            <div class="kpi">
+                <div>
+                    <div class="lbl">High severity (window)</div>
+                    <div class="num" id="kpiHigh">0</div>
+                </div>
+                <span class="badge bad" id="kpiHighBadge">high</span>
+            </div>
+
+            <div class="kpi">
+                <div>
+                    <div class="lbl">Active agents</div>
+                    <div class="num" id="kpiAgents">0</div>
+                </div>
+                <span class="badge ok" id="kpiAgentsBadge">agents</span>
+            </div>
+        </div>
+
+        <div style="height:12px;"></div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>🟢 Active Agents</h2>
+                    <span class="muted" id="agentsMeta">—</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>agent</th>
+                            <th>host</th>
+                            <th>last seen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agentsBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>🔐 Last Logins</h2>
+                    <span class="muted">latest 10</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>time</th>
+                            <th>user</th>
+                            <th>host</th>
+                            <th>type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loginsBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>🧾 Top Sources</h2>
+                    <span class="muted">by count</span>
+                </div>
+                <div class="chartBox">
+                    <canvas id="chartSources"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>📊 Top Event Types</h2>
+                    <span class="muted">by count</span>
+                </div>
+                <div class="chartBox">
+                    <canvas id="chartTopTypes"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>🖥 Hosts (events/day)</h2>
+                    <span class="muted">window</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>host</th>
+                            <th>count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hostsBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>⚠️ Severity Distribution</h2>
+                    <span class="muted">window</span>
+                </div>
+                <div class="chartBox">
+                    <canvas id="chartSeverity"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>👤 Top Users</h2>
+                    <span class="muted">by activity</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>user</th>
+                            <th>count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="cardTitle">
+                    <h2>⏱ Events by Hour</h2>
+                    <span class="muted">window</span>
+                </div>
+                <div class="chartBox big">
+                    <canvas id="chartByHour"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

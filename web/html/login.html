@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SIEM — Login</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #0f1a33;
+            --line: #1e2a4a;
+            --text: #e6e9ef;
+            --muted: #9aa7c7;
+            --bad: #ef4444;
+            --ok: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            padding: 18px;
+        }
+
+        .card {
+            width: min(460px, 96vw);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #b8c0d6;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #263556;
+            background: #0b1327;
+            color: var(--text);
+            outline: none;
+        }
+
+        button {
+            margin-top: 14px;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #2c3f66;
+            background: #16264a;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 650;
+        }
+
+        button:hover {
+            background: #1b2f5f;
+        }
+
+        .msg {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #0b1327;
+            font-size: 12px;
+            display: none;
+        }
+
+        .msg.bad {
+            border-color: rgba(239, 68, 68, 0.55);
+            color: #fecaca;
+        }
+
+        .msg.ok {
+            border-color: rgba(34, 197, 94, 0.55);
+            color: #bbf7d0;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .link {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: #cbd5e1;
+            font-size: 12px;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>SIEM Login</h1>
+        <div class="muted">Basic Authentication. Данные сохраняются локально в браузере (token).</div>
+
+        <form id="form">
+            <label>Username</label>
+            <input id="user" autocomplete="username" placeholder="admin" />
+
+            <label>Password</label>
+            <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••" />
+
+            <button type="submit" id="btn">Sign in</button>
+            <div class="msg" id="msg"></div>
+        </form>
+
+    </div>
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+
+        function setMsg(text, ok = false) {
+            const el = $("msg");
+            el.textContent = text;
+            el.className = "msg " + (ok ? "ok" : "bad");
+            el.style.display = "block";
+        }
+
+        function basicToken(u, p) {
+            return btoa(u + ":" + p);
+        }
+
+        async function ping(authToken) {
+            const res = await fetch("/health", {
+                headers: { "Authorization": "Basic " + authToken, "Accept": "application/json" }
+            });
+            return res.ok;
+        }
+
+        $("form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const u = $("user").value.trim();
+            const p = $("pass").value;
+
+            if (!u || !p) {
+                setMsg("Введите логин и пароль");
+                return;
+            }
+
+            $("btn").disabled = true;
+            try {
+                const token = basicToken(u, p);
+                const ok = await ping(token);
+                if (!ok) {
+                    setMsg("Неверные данные или сервер недоступен");
+                    return;
+                }
+
+                localStorage.setItem("siem_basic_token", token);
+                setMsg("Успешно. Перехожу на dashboard…", true);
+                setTimeout(() => location.href = "dashboard", 350);
+            } catch (err) {
+                setMsg(err.message || "Ошибка");
+            } finally {
+                $("btn").disabled = false;
+            }
+        });
+
+        // если уже есть токен — можно сразу предлагать перейти
+        const existing = localStorage.getItem("siem_basic_token");
+        if (existing) {
+            // просто подсказка
+            setMsg("Token уже сохранён. ", true);
+        }
+    </script>
+</body>
+
+</html>

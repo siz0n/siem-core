@@ -1,0 +1,268 @@
+:root {
+    /* глобальные переменные, использовать через var -- */
+    --bg: #0b1220;
+    --card: #0f1a33;
+    --line: #1e2a4a;
+    --text: #e6e9ef;
+    --muted: #9aa7c7;
+
+    --sev-low: #22c55e;
+    --sev-med: #f59e0b;
+    --sev-high: #ef4444;
+
+    /* будет посчитано JS-ом */
+    --header-h: 72px;
+}
+
+* {
+    box-sizing: border-box
+        /* расчет ширины*/
+}
+
+body {
+    /* стиль страницы */
+    margin: 0;
+    /* убрать отступы страницы */
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    /* шрифты*/
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    /* верхняя панель*/
+    padding: 14px 18px;
+    background: rgba(15, 26, 51, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    /* фиксируем */
+    top: 0;
+    z-index: 10;
+    /* поверх */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    /* заголовок в шапке */
+    margin: 0;
+    font-size: 18px
+}
+
+.muted {
+    /* приглушенный текст ok time*/
+    color: var(--muted);
+    font-size: 12px
+}
+
+.right {
+    /* правые кнопки */
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap
+        /* вытолкнуть в право*/
+}
+
+.wrap {
+    /* отступы от кроёв */
+    padding: 14px 18px
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: end;
+    /* выравнивание по низу*/
+    flex-wrap: wrap
+        /* на узком нормально переносить */
+}
+
+label {
+    /*формы фльтрации */
+    font-size: 12px;
+    color: #b8c0d6;
+    display: block;
+    /* подпись над полем */
+    margin-bottom: 6px
+}
+
+input,
+select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #263556;
+    background: #0b1327;
+    color: var(--text);
+    min-width: 160px;
+    /*чтобы поля не были узкими */
+}
+
+button {
+    /*кнопки */
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #2c3f66;
+    background: #16264a;
+    color: var(--text);
+    cursor: pointer;
+}
+
+button:hover {
+    /*подстветка */
+    background: #1b2f5f
+}
+
+button.danger {
+    /* для high*/
+    border-color: rgba(239, 68, 68, .55);
+    background: rgba(239, 68, 68, .12);
+}
+
+button.danger:hover {
+    background: rgba(239, 68, 68, .18)
+}
+
+.spacer {
+    height: 10px
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+        /* делает границы единными*/
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 6px;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: #b8c0d6;
+    font-weight: 600
+}
+
+tr:hover td {
+    background: rgba(148, 163, 184, .06);
+    cursor: pointer
+}
+
+.badge {
+    /* цветные метки */
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #2c3f66;
+    font-size: 11px;
+}
+
+.badge.low {
+    border-color: rgba(34, 197, 94, .55);
+    color: var(--sev-low)
+}
+
+.badge.medium {
+    border-color: rgba(245, 158, 11, .55);
+    color: var(--sev-med)
+}
+
+.badge.high {
+    border-color: rgba(239, 68, 68, .65);
+    color: var(--sev-high)
+}
+
+.badge.unknown {
+    border-color: rgba(148, 163, 184, .45);
+    color: #cbd5e1
+}
+
+.pill {
+    /*круглые page total showing*/
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: #cbd5e1;
+    background: #0b1327;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/*  Drawer: всегда поверх header */
+.drawerBack {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--header-h);
+    bottom: 0;
+    background: rgba(0, 0, 0, .5);
+    display: none;
+    z-index: 1000;
+}
+
+.drawer {
+    position: fixed;
+    right: 0;
+    /* всегда справа*/
+    top: var(--header-h);
+    height: calc(100% - var(--header-h));
+    width: min(560px, 96vw);
+    background: #0b1327;
+    border-left: 1px solid var(--line);
+    padding: 14px;
+    overflow: auto;
+    display: none;
+    z-index: 1001;
+}
+
+.drawer h2 {
+    margin: 0 0 10px 0;
+    font-size: 16px
+}
+
+pre {
+    /* красивый вывод raw log*/
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #0a1020;
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.drawer .kv {
+    /*сетка ключ значение */
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.drawer .kv div {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(30, 42, 74, .6);
+}
+
+.rawTitle {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #b8c0d6;
+}

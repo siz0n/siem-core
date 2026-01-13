@@ -1,0 +1,103 @@
+:root {
+    --bg: #0b1220;
+    --card: #0f1a33;
+    --line: #1e2a4a;
+    --text: #e6e9ef;
+    --muted: #9aa7c7;
+    --bad: #ef4444;
+    --ok: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    padding: 18px;
+}
+
+.card {
+    width: min(460px, 96vw);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #b8c0d6;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #263556;
+    background: #0b1327;
+    color: var(--text);
+    outline: none;
+}
+
+button {
+    margin-top: 14px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #2c3f66;
+    background: #16264a;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 650;
+}
+
+button:hover {
+    background: #1b2f5f;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.msg {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #0b1327;
+    font-size: 12px;
+    display: none;
+}
+
+.msg.bad {
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fecaca;
+}
+
+.msg.ok {
+    border-color: rgba(34, 197, 94, 0.55);
+    color: #bbf7d0;
+}
